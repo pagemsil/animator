@@ -144,7 +144,10 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0a0a14;
+  background: 
+    radial-gradient(ellipse at 50%, 120%, #2a1650 0%, transparent 60%),
+    radial-gradient(ellipse at 15% 0%, #1b1040 0%, transparent 55%),
+    #0a0a14;
   container-type: size;
 }
 
@@ -179,6 +182,8 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 .canvas {
   width: min(100cqw, 100cqh);
   height: min(100cqw, 100cqh);
+  position: relative;
+  z-index: 1;
 }
 
 /* Restart button, overlaid on the top-right of the animation pane. */
@@ -271,4 +276,37 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 .drawing-select option {
   background: #1a1a2e;
   color: #e0d4f7;
+}
+
+/* Tiny twinkling background stars, behind drawing. */
+.canvas-area::before,
+.canvas-area::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  animation: sky-twinkle 4s ease-in-out infinite alternate;
+}
+.canvas-area::before {
+  background-image:
+    radial-gradient(1.5px 1.5 px at 20px 30px, #e0d4f7, transparent),
+    radial-gradient(1px 1px at 90px 120px, #c791ea, transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px, #ffffff, transparent),
+    radial-gradient(1px 1px at 230px 180px, #c792ea, transparent),
+    radial-gradient(1px 1px at 300px 90px, #e0d4f7, transparent);
+  background-size: 340px 220px;
+}
+.canvas-area::after {
+  background-image:
+    radial-gradient(1px 1px at 50px 70px, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 140px 200px, #c792ea, transparent),
+    radial-gradient(1px 1px at 260px 40px, #e0d4f7, transparent),
+    radial-gradient(1px 1px at 380px 150px, #ffffff, transparent);
+    background-size: 410px 270px;
+    animation-delay: -2s;
+}
+@keyframes sky-twinkle {
+  from { opacity: 0.3; }
+  to { opacity: 0.9; }
 }
